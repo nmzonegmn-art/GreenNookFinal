@@ -4,11 +4,11 @@ const STORAGE_KEY = "greennook-lang";
 const LanguageContext = createContext(null);
 
 export function LanguageProvider({ children }) {
-  const [lang, setLang] = useState("th");
+  const [lang, setLang] = useState("en");
 
   useEffect(() => {
     try {
-      const saved = localStorage.getItem(STORAGE_KEY);
+      const saved = window.localStorage.getItem(STORAGE_KEY);
       if (saved === "th" || saved === "en") setLang(saved);
     } catch {
       /* ignore unreadable storage */
@@ -16,7 +16,9 @@ export function LanguageProvider({ children }) {
   }, []);
 
   useEffect(() => {
-    document.documentElement.lang = lang;
+    if (typeof document !== "undefined") {
+      document.documentElement.lang = lang;
+    }
   }, [lang]);
 
   const value = useMemo(() => {
